@@ -1,0 +1,54 @@
+{
+  "name": "temporal-mcp",
+  "version": "1.0.0",
+  "description": "Give your AI agent a clock, a stopwatch, and a self-calibrating task duration estimator.",
+  "main": "dist/index.js",
+  "bin": {
+    "temporal-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "time",
+    "sqlite",
+    "typescript",
+    "task-management",
+    "productivity",
+    "agent-memory"
+  ],
+  "author": "CiphertoAct",
+  "license": "MIT AND Commons-Clause",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ciphertoact/temporal-mcp"
+  },
+  "mcp": {
+    "tools": [
+      "get_current_time",
+      "estimate_task_duration",
+      "record_task_completion"
+    ]
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ]
+}

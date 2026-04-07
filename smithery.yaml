@@ -1,0 +1,32 @@
+name: temporal-mcp
+description: Give your AI agent a clock, a stopwatch, and a self-calibrating task duration estimator.
+version: 1.0.0
+license: MIT AND Commons-Clause
+author: CiphertoAct (Allen Ma)
+homepage: https://github.com/ciphertoact/temporal-mcp
+
+tools:
+  - name: get_current_time
+    description: Get the current date and time. Supports IANA timezones and multiple output formats.
+  - name: estimate_task_duration
+    description: Estimate how long a task type will take, based on historical records with self-calibration.
+  - name: record_task_completion
+    description: Record actual task duration to improve future estimates.
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      TEMPORAL_MCP_DB_PATH:
+        type: string
+        description: Custom path for the SQLite database file. Defaults to ~/.temporal-mcp/history.db
+        default: ""
+  commandFunction: |-
+    (config) => ({
+      command: "temporal-mcp",
+      args: [],
+      env: config.TEMPORAL_MCP_DB_PATH
+        ? { TEMPORAL_MCP_DB_PATH: config.TEMPORAL_MCP_DB_PATH }
+        : {}
+    })
